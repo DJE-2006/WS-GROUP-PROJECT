@@ -65,6 +65,14 @@ loginForm.addEventListener('submit', (e) => {
   }, () => { window.location.href = 'dashboard.html'; });
 });
 
+loginForm.querySelectorAll('.demo-login').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    loginForm.elements.email.value = btn.dataset.email;
+    loginForm.elements.password.value = btn.dataset.password;
+    loginForm.requestSubmit();
+  });
+});
+
 registerForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const f = registerForm.elements;

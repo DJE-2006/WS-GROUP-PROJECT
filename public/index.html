@@ -6,7 +6,7 @@
   <title>ClearTrack — Sign in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="login">
@@ -22,15 +22,6 @@
           <li>Staff approve or reject with remarks</li>
           <li>Admins monitor progress across all students</li>
         </ul>
-      </div>
-      <div class="form-preview" aria-hidden="true">
-        <div class="form-preview-head">
-          <div><strong>Maria Santos</strong> <span class="mono muted">2024-00123</span></div>
-          <span class="percent">67%</span>
-        </div>
-        <div class="office-line"><span>Library</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-approved"></span></div><span class="count">2 of 2</span></div>
-        <div class="office-line"><span>Registrar</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-pending"></span></div><span class="count">1 of 2</span></div>
-        <div class="office-line"><span>Accounting</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-rejected"></span></div><span class="count">1 of 2</span></div>
       </div>
     </section>
 
@@ -53,6 +44,19 @@
             <input id="login-password" name="password" type="password" maxlength="72" autocomplete="current-password" required>
           </div>
           <button type="submit" class="btn btn-block">Log in</button>
+
+          <div class="demo-logins">
+            <p class="demo-title">Demo accounts</p>
+            <button type="button" class="demo-login" data-email="admin@cleartrack.test" data-password="Admin123!">
+              <span class="demo-role">Admin</span><span class="mono muted">admin@cleartrack.test · Admin123!</span>
+            </button>
+            <button type="button" class="demo-login" data-email="library@cleartrack.test" data-password="Staff123!">
+              <span class="demo-role">Staff</span><span class="mono muted">library@cleartrack.test · Staff123!</span>
+            </button>
+            <button type="button" class="demo-login" data-email="student@cleartrack.test" data-password="Student123!">
+              <span class="demo-role">Student</span><span class="mono muted">student@cleartrack.test · Student123!</span>
+            </button>
+          </div>
         </form>
 
         <form id="register-form" class="hidden" role="tabpanel" aria-labelledby="tab-register" novalidate>
