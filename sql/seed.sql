@@ -14,13 +14,14 @@ INSERT INTO requirements (office_id, title, description) VALUES
   (3, 'Pay miscellaneous fees',    'Laboratory, ID, and other assessed fees.');
 
 INSERT INTO users (full_name, email, password_hash, role, student_no, office_id) VALUES
+  -- Demo passwords: admin=Admin123!  staff=Staff123!  student=Student123!
   ('System Administrator', 'admin@cleartrack.test',
-   '$2y$12$wzqUwkpFQJviLytR2a/V9evYWxnRmLZXkyycGUh9DEPTOXCRpzd1W', 'admin', NULL, NULL),
+   '$2y$12$YZTY.VWjzy1eCBw7qxiiX.Q3/FjSrCie0XQR5rIGuIOnEgkZK/Y/y', 'admin', NULL, NULL),
   ('Library Staff', 'library@cleartrack.test',
-   '$2y$12$VTNhZAfWb2A2Depbz0KsPOCBO.knOIvcSJn1sDGE.8dpRBM.SyjpG', 'staff', NULL, 1),
+   '$2y$12$8z.qoN5qrj.NaLSsbxv0NuGCk0c0aUZsS4/Vz4MeTjKcumQ8uzPfy', 'staff', NULL, 1),
   ('Registrar Staff', 'registrar@cleartrack.test',
-   '$2y$12$VTNhZAfWb2A2Depbz0KsPOCBO.knOIvcSJn1sDGE.8dpRBM.SyjpG', 'staff', NULL, 2),
+   '$2y$12$8z.qoN5qrj.NaLSsbxv0NuGCk0c0aUZsS4/Vz4MeTjKcumQ8uzPfy', 'staff', NULL, 2),
   ('Accounting Staff', 'accounting@cleartrack.test',
-   '$2y$12$VTNhZAfWb2A2Depbz0KsPOCBO.knOIvcSJn1sDGE.8dpRBM.SyjpG', 'staff', NULL, 3),
+   '$2y$12$8z.qoN5qrj.NaLSsbxv0NuGCk0c0aUZsS4/Vz4MeTjKcumQ8uzPfy', 'staff', NULL, 3),
   ('Juan Dela Cruz', 'student@cleartrack.test',
-   '$2y$12$3FW9WawkHXwCkfZ4spv./.l9dQOqb56gjGpru4P/mDtlNVywl3pCK', 'student', '2024-00001', NULL);
+   '$2y$12$pJ6jR3le30esSQKzLTBbeuE1LMOv0ugb4oclEk0zmuMYaslSCeOUe', 'student', '2024-00001', NULL);

@@ -33,8 +33,8 @@ export async function render(app, user) {
 
   app.replaceChildren(
     el('div', { class: 'page-head' }, el('div', {},
-      el('h1', {}, 'Admin dashboard'),
-      el('p', { class: 'muted' }, 'Monitor clearance progress and manage offices, requirements and accounts.'))),
+      el('h1', {}, 'Administration'),
+      el('p', { class: 'muted' }, 'Monitor clearance progress and manage offices, requirements and accounts'))),
     tabBar,
     content);
 
@@ -88,7 +88,7 @@ async function overview() {
     el('option', { value: '' }, 'All students'),
     el('option', { value: 'cleared' }, 'Fully cleared'),
     el('option', { value: 'progress' }, 'In progress'));
-  const count = el('span', { class: 'small muted' });
+  const count = el('span', { class: 'count muted' });
   const tbody = el('tbody');
   const cols = 4;
 
@@ -129,12 +129,12 @@ function progressRow(p) {
     : el('span', { class: 'pill pill-pending' }, 'In progress');
 
   return el('tr', {},
-    el('td', {}, el('div', { class: 'req-title' }, p.full_name), el('div', { class: 'small muted' }, p.student_no || '—')),
+    el('td', {}, el('div', { class: 'req-title' }, p.full_name), el('div', { class: 'mono muted' }, p.student_no || '—')),
     el('td', {},
       el('div', { class: 'progress progress-sm', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': percent,
         'aria-label': `${p.full_name} progress` },
       el('div', { class: 'progress-bar', style: `width: ${percent}%` })),
-      el('div', { class: 'small muted' }, `${approved} of ${total} · ${percent}%`)),
-    el('td', { class: 'small' }, `${p.pending} pending · ${p.rejected} rejected`),
+      el('div', { class: 'count muted' }, `${approved} of ${total} · ${percent}%`)),
+    el('td', { class: 'small muted' }, `${p.pending} pending · ${p.rejected} rejected`),
     el('td', {}, status));
 }

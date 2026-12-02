@@ -16,7 +16,7 @@ export function requestsPanel({ fetchRows, initialRows = [], showOffice = false,
   });
   const status = el('select', { 'aria-label': 'Filter by status', onchange: () => draw(), value: initialStatus },
     STATUS_OPTIONS.map((o) => el('option', { value: o.value }, o.label)));
-  const count = el('span', { class: 'small muted' });
+  const count = el('span', { class: 'count muted' });
   const tbody = el('tbody');
 
   const headers = ['Student', 'Requirement', showOffice ? 'Office' : null, 'Submitted', 'Status', 'Actions']
@@ -61,7 +61,7 @@ export function requestsPanel({ fetchRows, initialRows = [], showOffice = false,
 
 function row(r, showOffice, refresh) {
   const statusCell = el('td', {}, pill(r.status),
-    r.reviewed_by_name ? el('div', { class: 'small muted' }, `by ${r.reviewed_by_name} · ${formatDate(r.reviewed_at)}`) : null,
+    r.reviewed_by_name ? el('div', { class: 'small muted' }, `by ${r.reviewed_by_name} · `, el('span', { class: 'mono' }, formatDate(r.reviewed_at))) : null,
     r.remarks ? el('div', { class: 'remarks' }, r.remarks) : null);
 
   const actions = el('div', { class: 'req-actions' });
@@ -76,10 +76,10 @@ function row(r, showOffice, refresh) {
   }
 
   return el('tr', {},
-    el('td', {}, el('div', { class: 'req-title' }, r.student_name), el('div', { class: 'small muted' }, r.student_no || '—')),
+    el('td', {}, el('div', { class: 'req-title' }, r.student_name), el('div', { class: 'mono muted' }, r.student_no || '—')),
     el('td', {}, r.requirement_title),
     showOffice ? el('td', {}, r.office_name) : null,
-    el('td', { class: 'small' }, formatDate(r.submitted_at)),
+    el('td', { class: 'mono' }, formatDate(r.submitted_at)),
     statusCell,
     el('td', {}, actions));
 }
@@ -142,7 +142,7 @@ export async function render(app, user) {
   app.replaceChildren(
     el('div', { class: 'page-head' }, el('div', {},
       el('h1', {}, officeName),
-      el('p', { class: 'muted' }, 'Review student submissions for your office.'))),
+      el('p', { class: 'muted' }, 'Review student submissions for your office'))),
     stats,
     requestsPanel({ fetchRows: async () => (await api('clearances.php')).clearances, initialRows: rows, onLoaded: drawStats }));
 }

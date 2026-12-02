@@ -1,4 +1,4 @@
-import { api, el, toast, pill, openFormModal, confirmDialog, emptyRow } from './api.js';
+import { api, el, toast, openFormModal, confirmDialog, emptyRow } from './api.js';
 
 function panelCard(title, count, toolbarItems, headers, tbody) {
   return el('div', { class: 'card' },
@@ -27,7 +27,7 @@ async function confirmDelete({ title, message, path, id, reload }) {
 
 export async function officesPanel() {
   let offices = [];
-  const count = el('span', { class: 'small muted' });
+  const count = el('span', { class: 'count muted' });
   const tbody = el('tbody');
   const cols = 5;
 
@@ -85,7 +85,7 @@ export async function officesPanel() {
 export async function requirementsPanel() {
   const offices = (await api('offices.php')).offices;
   let rows = [];
-  const count = el('span', { class: 'small muted' });
+  const count = el('span', { class: 'count muted' });
   const tbody = el('tbody');
   const cols = 4;
 
@@ -119,7 +119,7 @@ export async function requirementsPanel() {
         el('div', { class: 'req-title' }, r.title),
         r.description ? el('div', { class: 'small muted' }, r.description) : null),
       el('td', {}, r.office_name),
-      el('td', {}, r.is_active ? pill('approved') : el('span', { class: 'pill pill-none' }, 'Inactive')),
+      el('td', {}, r.is_active ? el('span', { class: 'pill pill-approved' }, 'Active') : el('span', { class: 'pill pill-none' }, 'Inactive')),
       el('td', {}, el('div', { class: 'req-actions' },
         actionBtn('Edit', () => openForm(r)),
         actionBtn(r.is_active ? 'Deactivate' : 'Activate', () => toggle(r)),
@@ -128,7 +128,6 @@ export async function requirementsPanel() {
           message: `"${r.title}" will be removed. If students already submitted it, deactivate it instead.`,
           path: 'requirements.php', id: r.id, reload: load,
         }), true))))));
-    tbody.querySelectorAll('.pill-approved').forEach((p) => { p.textContent = 'Active'; });
   }
 
   async function toggle(r) {
@@ -175,7 +174,7 @@ const ROLE_LABEL = { student: 'Student', staff: 'Staff', admin: 'Admin' };
 export async function usersPanel(me) {
   const offices = (await api('offices.php')).offices;
   let users = [];
-  const count = el('span', { class: 'small muted' });
+  const count = el('span', { class: 'count muted' });
   const tbody = el('tbody');
   const cols = 4;
 

@@ -6,32 +6,44 @@
   <title>ClearTrack — Sign in</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="login">
   <div class="auth-page">
     <section class="auth-brand">
-      <h1>ClearTrack</h1>
-      <p>Track your clearance online, office by office.</p>
-      <ul>
-        <li>See every office requirement in one checklist</li>
-        <li>Submit and track each requirement's status</li>
-        <li>Staff approve or reject with remarks</li>
-        <li>Admins monitor progress across all students</li>
-      </ul>
+      <div class="brand">ClearTrack</div>
+      <div class="auth-intro">
+        <h1>Track your clearance online, office by office</h1>
+        <p>Students submit each requirement, office staff review it, and admins see where every student stands</p>
+        <ul>
+          <li>See every office requirement in one checklist</li>
+          <li>Submit and track each requirement's status</li>
+          <li>Staff approve or reject with remarks</li>
+          <li>Admins monitor progress across all students</li>
+        </ul>
+      </div>
+      <div class="form-preview" aria-hidden="true">
+        <div class="form-preview-head">
+          <div><strong>Maria Santos</strong> <span class="mono muted">2024-00123</span></div>
+          <span class="percent">67%</span>
+        </div>
+        <div class="office-line"><span>Library</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-approved"></span></div><span class="count">2 of 2</span></div>
+        <div class="office-line"><span>Registrar</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-pending"></span></div><span class="count">1 of 2</span></div>
+        <div class="office-line"><span>Accounting</span><div class="segments"><span class="seg seg-approved"></span><span class="seg seg-rejected"></span></div><span class="count">1 of 2</span></div>
+      </div>
     </section>
 
     <section class="auth-panel">
-      <div class="auth-card card">
+      <div class="auth-card">
         <div class="tabs" role="tablist">
           <button type="button" class="tab" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true">Log in</button>
           <button type="button" class="tab" role="tab" id="tab-register" aria-controls="register-form" aria-selected="false">Register</button>
         </div>
 
         <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
-          <h2>Welcome back</h2>
-          <p class="muted small">Log in with your school email.</p>
+          <h2>Log in</h2>
+          <p class="muted small">Use your school email</p>
           <div class="field">
             <label for="login-email">Email</label>
             <input id="login-email" name="email" type="email" maxlength="150" autocomplete="username" required>
@@ -45,7 +57,7 @@
 
         <form id="register-form" class="hidden" role="tabpanel" aria-labelledby="tab-register" novalidate>
           <h2>Create a student account</h2>
-          <p class="muted small">Staff and admin accounts are created by an administrator.</p>
+          <p class="muted small">Staff and admin accounts are created by an administrator</p>
           <div class="field">
             <label for="reg-name">Full name</label>
             <input id="reg-name" name="full_name" type="text" minlength="2" maxlength="100" autocomplete="name" required>
@@ -57,12 +69,12 @@
           <div class="field">
             <label for="reg-student-no">Student number</label>
             <input id="reg-student-no" name="student_no" type="text" pattern="\d{4}-\d{5}" placeholder="2024-00123" maxlength="10" required>
-            <div class="small muted">Format: YYYY-NNNNN</div>
+            <div class="small muted">Format <span class="mono">YYYY-NNNNN</span></div>
           </div>
           <div class="field">
             <label for="reg-password">Password</label>
             <input id="reg-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
-            <div class="small muted">At least 8 characters with a letter and a number.</div>
+            <div class="small muted">At least 8 characters with a letter and a number</div>
           </div>
           <div class="field">
             <label for="reg-confirm">Confirm password</label>
