@@ -1,0 +1,17 @@
+# ClearTrack on XAMPP (Apache). Open http://localhost/WS101-PROJECT/
+
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Dotfiles and dot-folders (.git, .gitignore, ...) are never served.
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+
+# Only public/ (the pages) and api/ (the endpoints) are meant for the browser.
+# includes/ holds DB credentials, sql/ holds seed password hashes.
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(includes|sql|scripts|docs)(/|$) - [F,L]
+RewriteRule ^(ecosystem\.config\.cjs|start\.bat)$ - [F,L]
